@@ -22,19 +22,19 @@ md5sum "$FILE" > "$HASH"
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # TODO: COMPRESS $FILE USING GZIP
-    GZIP $FILE
+    gzip -f "$FILE" > "$FILE.gz"
 elif [[ "$COMPRESSION" == XZ ]]; then
     # TODO: COMPRESS $FILE USING XZ
-    XZ $FILE
+    xz -f "$FILE" > "$FILE.xz"
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
     # TODO: COMPRESS $FILE USING BZIP2
-    BZIP2 $FILE
+    bzip2 -f "$FILE" > "$FILE.bz2"
 elif [[ "$COMPRESSION" == ZIP ]]; then
     # TODO: COMPRESS $FILE to $ZIP USING ZIP
-    ZIP $FILE
+    zip -f "$FILE" > "$FILE.zip"
 elif [[ "$COMPRESSION" == TAR ]]; then
     # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
-    TAR $FILE
+    tar -f "$FILE" > "$FILE.tar"
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
     exit 1
