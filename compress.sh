@@ -23,24 +23,19 @@ md5sum "$FILE" > "$HASH"
 # The default modes create suffixed files and remove the original.
 # -c would send compressed data to stdout; > could redirect it to a new file.
 if [[ "$COMPRESSION" == GZIP ]]; then
-    # TODO: COMPRESS $FILE USING GZIP
     gzip "$FILE"
     echo "Compressed $FILE to $FILE.gz"
 elif [[ "$COMPRESSION" == XZ ]]; then
-    # TODO: COMPRESS $FILE USING XZ
     xz "$FILE"
     echo "Compressed $FILE to $FILE.xz"
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
-    # TODO: COMPRESS $FILE USING BZIP2
     bzip2 "$FILE"
     echo "Compressed $FILE to $FILE.bz2"
 elif [[ "$COMPRESSION" == ZIP ]]; then
-    # TODO: COMPRESS $FILE to $ZIP USING ZIP
-    # ZIP takes the archive name first, then the file to include; optional -q hides output.
+    # ZIP takes the archive name first, then the file to include 
     zip "$ZIP" "$FILE"
     echo "Compressed $FILE to $FILE.zip"
 elif [[ "$COMPRESSION" == TAR ]]; then
-    # TODO: #2 COMPRESS $FILE to $ARCHIVE USING TAR
     # -c creates the archive; -f gives its name, followed by the file to include.
     tar -cf "$ARCHIVE" "$FILE"
     echo "Compressed $FILE to $FILE.tar"

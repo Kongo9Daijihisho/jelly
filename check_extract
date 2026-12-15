@@ -1,0 +1,233 @@
+#!/bin/bash
+# Checks a script extract.sh
+
+echo "Checking gzip..."
+rm -f file.txt
+echo "hello" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+rm -f file.txt.gz
+gzip file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.gz file.md5 "$1" 2>&1)
+# Extracts
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"OK"* ]]; then
+    echo "extract.sh correctly found that hashes match"
+else
+    echo "ERROR: extract.sh did not find that hashes match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.gz
+
+
+echo -e "\nChecking gzip with bad hash..."
+rm -f file.txt
+echo "hi" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+echo "hello" > file.txt
+rm -f file.txt.gz
+gzip file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.gz file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"FAILED"* ]]; then
+    echo "extract.sh correctly found that hashes do not match"
+else
+    echo "ERROR: extract.sh did not find that hashes do not match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.gz
+
+echo -e "\nChecking xz..."
+rm -f file.txt
+echo "hello" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+rm -f file.txt.xz
+xz file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.xz file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"OK"* ]]; then
+    echo "extract.sh correctly found that hashes match"
+else
+    echo "ERROR: extract.sh did not find that hashes match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.xz
+
+echo -e "\nChecking xz with bad hash..."
+rm -f file.txt
+echo "hi" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+echo "hello" > file.txt
+rm -f file.txt.xz
+xz file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.xz file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"FAILED"* ]]; then
+    echo "extract.sh correctly found that hashes do not match"
+else
+    echo "ERROR: extract.sh did not find that hashes do not match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.xz
+
+echo -e "\nChecking bzip2..."
+rm -f file.txt
+echo "hello" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+rm -f file.txt.bz2
+bzip2 file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.bz2 file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"OK"* ]]; then
+    echo "extract.sh correctly found that hashes match"
+else
+    echo "ERROR: extract.sh did not find that hashes match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.bz2
+
+echo -e "\nChecking bzip2 with bad hash..."
+rm -f file.txt
+echo "hi" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+echo "hello" > file.txt
+rm -f file.txt.bz2
+bzip2 file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.bz2 file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"FAILED"* ]]; then
+    echo "extract.sh correctly found that hashes do not match"
+else
+    echo "ERROR: extract.sh did not find that hashes do not match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.bz2
+
+echo -e "\nChecking zip..."
+rm -f file.txt
+echo "hello" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+rm -f file.txt.zip
+zip file.txt.zip file.txt
+rm -f file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.zip file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"OK"* ]]; then
+    echo "extract.sh correctly found that hashes match"
+else
+    echo "ERROR: extract.sh did not find that hashes match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.zip
+
+echo -e "\nChecking zip with bad hash..."
+rm -f file.txt
+echo "hi" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+echo "hello" > file.txt
+rm -f file.txt.zip
+zip file.txt.zip file.txt
+rm -f file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.zip file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"FAILED"* ]]; then
+    echo "extract.sh correctly found that hashes do not match"
+else
+    echo "ERROR: extract.sh did not find that hashes do not match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.zip
+
+echo -e "\nChecking tar..."
+rm -f file.txt
+echo "hello" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+rm -f file.txt.tar
+tar -czf file.txt.tar file.txt
+rm -f file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.tar file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"OK"* ]]; then
+    echo "extract.sh correctly found that hashes match"
+else
+    echo "ERROR: extract.sh did not find that hashes match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.tar
+
+echo -e "\nChecking tar with bad hash..."
+rm -f file.txt
+echo "hi" > file.txt
+rm -f file.md5
+md5sum file.txt > file.md5
+echo "hello" > file.txt
+rm -f file.txt.tar
+tar -czf file.txt.tar file.txt
+rm -f file.txt
+OUTPUT=$(/bin/bash extract.sh file.txt.tar file.md5 "$1" 2>&1)
+if [[ -f file.txt ]]; then
+    echo "extract.sh correctly extracted file.txt"
+else
+    echo "ERROR: extract.sh did not extract file.txt"
+fi
+if [[ "$OUTPUT" == *"FAILED"* ]]; then
+    echo "extract.sh correctly found that hashes do not match"
+else
+    echo "ERROR: extract.sh did not find that hashes do not match"
+fi
+rm -f file.md5
+rm -f file.txt
+rm -f file.txt.tar

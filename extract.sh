@@ -19,23 +19,20 @@ if [[ ! -f $HASH ]]; then
 fi
 
 if [[ "$ARCHIVE" == *.gz ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING GZIP
-echo "decoompresing with gzip"
     gunzip "$ARCHIVE"
+    echo "decompressing with gzip"
 elif [[ "$ARCHIVE" == *.xz ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING XZ
     xz -d "$ARCHIVE"
     echo "decompressing with xz"
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING BZIP2
     bzip2 -d "$ARCHIVE"
     echo "decompressing with bzip2"
 elif [[ "$ARCHIVE" == *.zip ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING ZIP
     unzip "$ARCHIVE"
     echo "decompressing with zip"
 elif [[ "$ARCHIVE" == *.tar ]]; then
-    # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
+    # -x extracts the files in the archive; -f specifies that the following
+    # argument is the archive file to read. Tar archives store files and directories.
     tar -xf "$ARCHIVE"
     echo "extracting with tar"
 else
@@ -43,4 +40,8 @@ else
     exit 1
 fi
 
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
+if md5sum --check "$HASH" >/dev/null 2>&1; then
+    echo "OK"
+else
+    echo "FAILED"
+fi
